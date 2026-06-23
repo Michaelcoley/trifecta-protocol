@@ -36,6 +36,11 @@
 
 <!-- Inline SVG favicon (rounded dark tile) so the browser tab looks intentional -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230f1419'/><text x='32' y='44' font-size='38' text-anchor='middle'>💉</text></svg>">
+
+<!-- Structured data for richer search results -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Enhanced Trifecta Cycle Protocol","description":"A 12-week conservative recomp cycle reference with dosing, phase timeline, hard stops, bloodwork schedule, cited literature, and interactive tools.","url":"https://michaelcoley.github.io/trifecta-protocol/","image":"https://michaelcoley.github.io/trifecta-protocol/og-image.png","dateModified":"2026-06-22","inLanguage":"en-US","keywords":"testosterone, masteron, HGH, HCG, proviron, tadalafil, recomp, PCT, enclomiphene, cycle protocol"}
+</script>
 <style>
   :root{
     --bg:#0f1419;
@@ -212,6 +217,38 @@
   .c-enclo{background:rgba(255,107,107,.16);color:#ffb3b3}
   .c-oral{background:rgba(255,255,255,.06);color:#c9d4df}
 
+  /* Interactive tools (dashboard, checker, log, supply) */
+  .tool{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .field-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  .field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:8px 10px;border-radius:6px;font-size:14px;font-family:inherit}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  button.act{background:var(--accent);color:#04121f;border:none;padding:10px 16px;border-radius:6px;font-weight:700;cursor:pointer;font-size:14px}
+  button.ghost,a.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:10px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+  button.act:hover,button.ghost:hover,a.ghost:hover{opacity:.88}
+  .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .stat .val{font-size:24px;font-weight:800;color:#fff;margin-top:4px;line-height:1.1}
+  .stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
+  .phase-badge{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:12px}
+  .today-list{margin:8px 0}
+  .todo{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--panel);cursor:pointer}
+  .todo input{width:18px;height:18px;flex:none}
+  .todo.done{opacity:.5}
+  .todo.done .chip{text-decoration:line-through}
+  .res{border-radius:8px;padding:11px 14px;margin:8px 0;font-size:14px;border:1px solid}
+  .res.ok{background:rgba(52,211,153,.08);border-color:var(--accent-2);color:#bff0db}
+  .res.bad{background:rgba(255,107,107,.10);border-color:var(--danger);color:#ffd0d0}
+  .res.warnr{background:rgba(255,180,84,.10);border-color:var(--warn);color:#ffe0b0}
+  .res b{color:#fff}
+  table.logt{width:100%;font-size:13px;border-collapse:collapse}
+  table.logt th,table.logt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+  table.logt th{background:var(--panel-2);color:var(--accent);font-size:11px;text-transform:uppercase}
+  .share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  #toTop{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--accent);color:#04121f;border:none;width:46px;height:46px;border-radius:50%;font-size:22px;font-weight:800;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  #toTop.show{display:block}
+
   /* References */
   .ref{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:12px 0}
   .ref .claim{font-weight:600;color:#fff;margin-bottom:8px}
@@ -240,7 +277,7 @@
     header.hero h1,header.hero .sub{color:#000}
     section{background:#fff;border:1px solid #999;break-inside:avoid;page-break-inside:avoid}
     section > h2{color:#000;border-left-color:#000}
-    nav.toc,a.top,.no-print{display:none}
+    nav.toc,a.top,.no-print,#toTop{display:none}
     .cal-grid{min-width:0}
     .cal-week{break-inside:avoid;page-break-inside:avoid}
     .chip{color:#111 !important;border:1px solid #ccc}
@@ -262,7 +299,7 @@
   <h1>Enhanced Trifecta Cycle Protocol</h1>
   <div class="sub">Test E + Masteron E + HGH + HCG + Proviron + Tadalafil</div>
   <div class="sub" style="color:var(--muted);font-weight:500">Detailed Breakdown · Reference Document</div>
-  <div class="meta">One Cycle · Lifetime · For Mike, Age 50</div>
+  <div class="meta">One Cycle · Lifetime · Personal Reference</div>
   <div>
     <span class="pill">12-wk cycle + 8-wk PCT</span>
     <span class="pill">Conservative recomp</span>
@@ -280,6 +317,7 @@
   <nav class="toc">
     <h2>Contents</h2>
     <a href="#summary">Executive Summary</a>
+    <a href="#dashboard">🩺 Today Dashboard</a>
     <a href="#calendar">📅 Calendar Generator</a>
     <a href="#strategy">Strategic Overview · When to Start</a>
     <a href="#compounds">The Compounds</a>
@@ -288,9 +326,12 @@
     <a href="#timeline">The Complete Timeline</a>
     <a href="#rotation">Injection Site Rotation</a>
     <a href="#stops">Hard Stops — Non-Negotiable</a>
+    <a href="#stopcheck">🧪 Hard-Stop Checker</a>
     <a href="#monitoring">Daily &amp; Weekly Monitoring</a>
+    <a href="#log">📓 Daily Log</a>
     <a href="#outcomes">Expected Outcomes</a>
     <a href="#inventory">Complete Supply Inventory</a>
+    <a href="#supply">📦 Supply &amp; Dose Tracker</a>
     <a href="#precheck">Pre-Cycle Checklist</a>
     <a href="#weekly">On-Cycle Weekly Checklist</a>
     <a href="#postcheck">Post-Cycle Checklist</a>
@@ -312,18 +353,37 @@
     <div class="kv"><b>Total Cost</b> $326 (compounds) + existing on-hand supplies</div>
   </section>
 
+  <!-- TODAY DASHBOARD -->
+  <section id="dashboard">
+    <h2>Today Dashboard</h2>
+    <div class="tool no-print">
+      <div class="field" style="max-width:300px">
+        <label for="startDate">First injection date (Cycle Wk 24 · Monday)</label>
+        <input type="date" id="startDate">
+      </div>
+      <div class="btnrow">
+        <button class="act" id="saveDateBtn" type="button">Save &amp; refresh</button>
+        <button class="ghost" id="icsBtn" type="button">⬇ Export calendar (.ics)</button>
+        <button class="ghost" id="clearBtn" type="button">Clear saved date</button>
+      </div>
+      <div class="share" style="margin-top:12px">
+        <span class="muted" style="font-size:12px">Share:</span>
+        <button class="ghost" id="copyBtn" type="button">🔗 Copy link</button>
+        <button class="ghost" id="shareBtn" type="button" style="display:none">Share…</button>
+        <a class="ghost" id="xShare" href="#" target="_blank" rel="noopener">Post to X</a>
+      </div>
+    </div>
+    <div id="dashOut"><p class="muted">Set your start date above to activate the daily dashboard.</p></div>
+  </section>
+
   <!-- CALENDAR GENERATOR -->
   <section id="calendar">
     <h2>Calendar Generator</h2>
     <p class="muted">Enter the date of your <b>first injection</b> (Cycle Week 24, Day 1). Pick a <b>Monday</b> — the schedule is keyed to weekdays (Test Mon/Thu, HCG Tue/Fri, HGH Mon–Fri, Reta Sat). Any other day snaps to that week's Monday. The calendar runs from the Prep phase (Wk 22) through final bloodwork (Wk 52). Your date is saved in this browser.</p>
     <div class="calc no-print">
-      <div>
-        <label for="startDate">First injection date (Wk 24 · Monday)</label>
-        <input type="date" id="startDate">
-      </div>
+      <span class="muted" style="font-size:13px">Uses the start date from the <a href="#dashboard" style="color:var(--accent)">Today Dashboard</a>.</span>
       <button id="genBtn" type="button">Generate calendar</button>
       <button id="printBtn" type="button" class="sec">Print</button>
-      <button id="clearBtn" type="button" class="sec">Clear saved date</button>
     </div>
     <div class="callout info" style="font-size:13px">
       <b>Legend:</b>
@@ -706,6 +766,34 @@
     </table>
   </section>
 
+  <!-- HARD-STOP CHECKER -->
+  <section id="stopcheck">
+    <h2>Hard-Stop Checker</h2>
+    <p class="muted">Enter your latest values; this evaluates them against the Hard Stops table above and flags any that are triggered, with the prescribed action. Saved in this browser. <b>A tool, not a substitute for clinical judgment.</b></p>
+    <div class="tool no-print">
+      <div class="field-grid">
+        <div class="field"><label>Hematocrit (%)</label><input type="number" step="0.1" id="lbHct"></div>
+        <div class="field"><label>PSA — baseline (ng/mL)</label><input type="number" step="0.1" id="lbPsaBase"></div>
+        <div class="field"><label>PSA — current (ng/mL)</label><input type="number" step="0.1" id="lbPsaNow"></div>
+        <div class="field"><label>Estradiol (pg/mL)</label><input type="number" step="1" id="lbE2"></div>
+        <div class="field"><label>BP systolic</label><input type="number" id="lbSys"></div>
+        <div class="field"><label>BP diastolic</label><input type="number" id="lbDia"></div>
+        <div class="field"><label>Fasting glucose (mg/dL)</label><input type="number" id="lbGlu"></div>
+        <div class="field"><label>HbA1c (%)</label><input type="number" step="0.1" id="lbA1c"></div>
+        <div class="field"><label>IGF-1 (ng/mL)</label><input type="number" id="lbIgf"></div>
+        <div class="field"><label>ALT (U/L)</label><input type="number" id="lbAlt"></div>
+        <div class="field"><label>AST (U/L)</label><input type="number" id="lbAst"></div>
+        <div class="field"><label>ALT/AST ULN (U/L)</label><input type="number" id="lbUln" value="40"></div>
+      </div>
+      <div class="btnrow">
+        <button class="act" id="checkBtn" type="button">Evaluate</button>
+        <button class="ghost" id="clearLabsBtn" type="button">Clear</button>
+      </div>
+    </div>
+    <div id="checkOut"></div>
+    <a class="top" href="#summary">↑ back to top</a>
+  </section>
+
   <!-- MONITORING -->
   <section id="monitoring">
     <h2>Monitoring</h2>
@@ -740,6 +828,33 @@
         <tr><td>30</td><td>Final</td><td>Complete protocol baseline</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <!-- DAILY LOG -->
+  <section id="log">
+    <h2>Daily Log</h2>
+    <p class="muted">Record daily markers; saved in this browser and exportable as CSV for your VA labs. Defaults to today.</p>
+    <div class="tool no-print">
+      <div class="field-grid">
+        <div class="field"><label>Date</label><input type="date" id="logDate"></div>
+        <div class="field"><label>BP systolic</label><input type="number" id="logSys"></div>
+        <div class="field"><label>BP diastolic</label><input type="number" id="logDia"></div>
+        <div class="field"><label>Weight (lbs)</label><input type="number" step="0.1" id="logWt"></div>
+        <div class="field"><label>Mood (1–10)</label><input type="number" min="1" max="10" id="logMood"></div>
+        <div class="field"><label>Energy (1–10)</label><input type="number" min="1" max="10" id="logEnergy"></div>
+        <div class="field"><label>Libido (1–10)</label><input type="number" min="1" max="10" id="logLibido"></div>
+        <div class="field"><label>Sleep (1–10)</label><input type="number" min="1" max="10" id="logSleep"></div>
+        <div class="field" style="grid-column:1/-1"><label>Injection sites used</label><input type="text" id="logSites"></div>
+        <div class="field" style="grid-column:1/-1"><label>Side effects / notes</label><input type="text" id="logNotes"></div>
+      </div>
+      <div class="btnrow">
+        <button class="act" id="logSaveBtn" type="button">Save entry</button>
+        <button class="ghost" id="logCsvBtn" type="button">⬇ Export CSV</button>
+        <button class="ghost" id="logDelBtn" type="button">Delete this date</button>
+      </div>
+    </div>
+    <div id="logOut"></div>
+    <a class="top" href="#summary">↑ back to top</a>
   </section>
 
   <!-- OUTCOMES -->
@@ -810,6 +925,14 @@
         <tr><td>Sharps container</td><td>Stock</td><td>Disposal</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <!-- SUPPLY TRACKER -->
+  <section id="supply">
+    <h2>Supply &amp; Dose Tracker</h2>
+    <p class="muted">Projected dose usage and reconstitution windows based on your start date and the protocol supply on hand. Set your start date in the Today Dashboard.</p>
+    <div id="supplyOut"><p class="muted">Set a start date to project supply usage.</p></div>
+    <a class="top" href="#summary">↑ back to top</a>
   </section>
 
   <!-- PRE-CYCLE CHECKLIST -->
@@ -1169,111 +1292,223 @@
   Update with personal bloodwork values, weights, and notes as cycle progresses.
 </footer>
 
+<button id="toTop" type="button" title="Back to top" aria-label="Back to top">↑</button>
 <script>
 (function(){
   const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  const MILESTONES={
-    22:'Pre-cycle bloodwork + Decision Gate',
-    24:'Cycle Day 1 — first Test E injection',
-    28:'Masteron added — Peak phase begins',
-    30:'Mid-cycle bloodwork',
-    35:'Cycle end — last Test/Mast/HCG',
-    36:'Washout — clear before PCT',
-    37:'PCT begins — Enclomiphene 25mg',
-    43:'Post-PCT bloodwork',
-    52:'Final bloodwork + DEXA scan'
-  };
+  const MILESTONES={22:'Pre-cycle bloodwork + Decision Gate',24:'Cycle Day 1 — first Test E injection',28:'Masteron added — Peak phase begins',30:'Mid-cycle bloodwork',35:'Cycle end — last Test/Mast/HCG',36:'Washout — clear before PCT',37:'PCT begins — Enclomiphene 25mg',43:'Post-PCT bloodwork',52:'Final bloodwork + DEXA scan'};
+  const BLOODWORK=[22,30,43,52];
+  const PHASE_COLOR={Prep:'#2a2f38',Ramp:'#1e3a4f',Peak:'#1f4d3a',Washout:'#3a2f1e',PCT:'#3a1f3f',Recovery:'#22303a',Inactive:'#222c38'};
 
-  function phaseOf(wk){
-    if(wk<24)return'Prep';
-    if(wk<=27)return'Ramp';
-    if(wk<=35)return'Peak';
-    if(wk===36)return'Washout';
-    if(wk<=43)return'PCT';
-    return'Recovery';
-  }
+  const $=id=>document.getElementById(id);
+  function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+  function pad(n){return(n<10?'0':'')+n;}
+  function isoOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function parseISO(s){const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  function addDays(d,n){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+  function fmt(d){return MONTHS[d.getMonth()]+' '+d.getDate();}
+  function esc(s){return(''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function snapMonday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const g=x.getDay();const diff=(g===0)?-6:(1-g);x.setDate(x.getDate()+diff);return x;}
+  function today0(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
 
-  // wd: 0=Mon .. 6=Sun ; daysSince used for every-other-day dosing
+  function phaseOf(wk){if(wk<22)return'Inactive';if(wk<24)return'Prep';if(wk<=27)return'Ramp';if(wk<=35)return'Peak';if(wk===36)return'Washout';if(wk<=43)return'PCT';if(wk<=52)return'Recovery';return'Inactive';}
+
   function dayItems(wk,wd,daysSince){
-    const ph=phaseOf(wk);
-    const items=[];
-    const isWeekday=wd<=4;            // Mon-Fri
-    const inCycle=(ph==='Ramp'||ph==='Peak');
-    if(inCycle&&(wd===0||wd===3)) items.push(['c-test','Test E 75mg · 30u SubQ']);
-    if(ph==='Peak'&&(wd===0||wd===3)) items.push(['c-mast','Mast E 100mg · 50u IM']);
-    if(inCycle&&(wd===1||wd===4)) items.push(['c-hcg','HCG 500iu · 50u SubQ']);
-    if(isWeekday) items.push(['c-hgh','HGH 3 IU · 30u SubQ']);
-    if(wd===5) items.push(['c-reta','Reta 6mg SubQ']);
-    if(inCycle) items.push(['c-oral','Proviron 50mg']);
+    const ph=phaseOf(wk);const items=[];if(ph==='Inactive')return items;
+    const isWeekday=wd<=4;const inCycle=(ph==='Ramp'||ph==='Peak');
+    if(inCycle&&(wd===0||wd===3))items.push(['c-test','Test E 75mg · 30u SubQ']);
+    if(ph==='Peak'&&(wd===0||wd===3))items.push(['c-mast','Mast E 100mg · 50u IM']);
+    if(inCycle&&(wd===1||wd===4))items.push(['c-hcg','HCG 500iu · 50u SubQ']);
+    if(isWeekday)items.push(['c-hgh','HGH 3 IU · 30u SubQ']);
+    if(wd===5)items.push(['c-reta','Reta 6mg SubQ']);
+    if(inCycle)items.push(['c-oral','Proviron 50mg']);
     items.push(['c-oral','Tadalafil 5mg']);
-    if(ph==='PCT'){
-      if(wk<=38) items.push(['c-enclo','Enclomiphene 25mg']);
-      else if(wk<=40) items.push(['c-enclo','Enclomiphene 12.5mg']);
-      else if(daysSince%2===0) items.push(['c-enclo','Enclomiphene 12.5mg (EOD)']);
-    } else if(ph==='Recovery'){
-      if(daysSince%2===0) items.push(['c-enclo','Enclomiphene 12.5mg (EOD)']);
-    }
+    if(ph==='PCT'){if(wk<=38)items.push(['c-enclo','Enclomiphene 25mg']);else if(wk<=40)items.push(['c-enclo','Enclomiphene 12.5mg']);else if(daysSince%2===0)items.push(['c-enclo','Enclomiphene 12.5mg (EOD)']);}
+    else if(ph==='Recovery'){if(daysSince%2===0)items.push(['c-enclo','Enclomiphene 12.5mg (EOD)']);}
     items.push(['c-oral','Mito stack']);
     return items;
   }
 
-  function snapMonday(d){
-    const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
-    const g=x.getDay();              // 0=Sun..6=Sat
-    const diff=(g===0)?-6:(1-g);     // move back to Monday
-    x.setDate(x.getDate()+diff);
-    return x;
-  }
-  function addDays(d,n){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
-  function fmt(d){return MONTHS[d.getMonth()]+' '+d.getDate();}
-  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function getStart(){const el=$('startDate');if(!el||!el.value)return null;const picked=parseISO(el.value);return {picked:picked,start:snapMonday(picked)};}
 
-  function generate(){
-    const v=document.getElementById('startDate').value;
-    const out=document.getElementById('calOut');
-    if(!v){out.innerHTML='<p class="muted">Pick a start date first.</p>';return;}
-    const p=v.split('-');
-    const picked=new Date(+p[0],+p[1]-1,+p[2]);
-    const start=snapMonday(picked);
-    try{localStorage.setItem('trifectaStart',v);}catch(e){}
-    let html='<p class="muted">Cycle Week 24 (Day 1) anchored to <b>Mon '+fmt(start)+', '+start.getFullYear()+'</b>. ';
-    if(start.getTime()!==picked.getTime()) html+='(Snapped to the Monday of your selected week.) ';
+  /* ---------- LOG storage ---------- */
+  function getLog(){try{return JSON.parse(lsGet('trifectaLog')||'{}');}catch(e){return {};}}
+  function saveLog(o){lsSet('trifectaLog',JSON.stringify(o));}
+  function toggleDone(dkey,item,on){const o=getLog();if(!o[dkey])o[dkey]={};if(!o[dkey].done)o[dkey].done=[];const i=o[dkey].done.indexOf(item);if(on&&i<0)o[dkey].done.push(item);if(!on&&i>=0)o[dkey].done.splice(i,1);saveLog(o);}
+
+  /* ---------- DASHBOARD ---------- */
+  function renderDashboard(){
+    const out=$('dashOut');if(!out)return;const s=getStart();
+    if(!s){out.innerHTML='<p class="muted">Set your start date above to activate the daily dashboard.</p>';return;}
+    const start=s.start,t=today0();
+    const daysSince=Math.round((t-start)/86400000);
+    const wk=24+Math.floor(daysSince/7);
+    const wd=(t.getDay()+6)%7;
+    const ph=phaseOf(wk);
+    let html='<div class="dash">';
+    html+='<div class="stat"><div class="lbl">Today</div><div class="val">'+WD[wd]+'</div><div class="sub">'+fmt(t)+', '+t.getFullYear()+'</div></div>';
+    if(ph==='Inactive'&&wk>52)html+='<div class="stat"><div class="lbl">Status</div><div class="val">Complete</div><div class="sub">Protocol finished</div></div>';
+    else if(ph==='Inactive')html+='<div class="stat"><div class="lbl">Status</div><div class="val">Not started</div><div class="sub">Prep begins Wk 22</div></div>';
+    else html+='<div class="stat"><div class="lbl">Program week</div><div class="val">Wk '+wk+'</div><div class="sub"><span class="phase-badge" style="background:'+PHASE_COLOR[ph]+';color:#fff">'+ph+'</span></div></div>';
+    if(daysSince>=0)html+='<div class="stat"><div class="lbl">Day of program</div><div class="val">'+(daysSince+1)+'</div><div class="sub">since Wk 24 Day 1</div></div>';
+    const cand=Object.keys(MILESTONES).map(Number).sort((a,b)=>a-b);
+    let nm=null;for(let i=0;i<cand.length;i++){const w=cand[i];const md=addDays(start,(w-24)*7);if(md>=t){nm={w:w,d:md,txt:MILESTONES[w]};break;}}
+    if(nm){const dd=Math.round((nm.d-t)/86400000);html+='<div class="stat"><div class="lbl">Next milestone</div><div class="val">'+(dd===0?'Today':dd+'d')+'</div><div class="sub">Wk '+nm.w+' · '+esc(nm.txt)+'</div></div>';}
+    let nb=null;for(let i=0;i<BLOODWORK.length;i++){const w=BLOODWORK[i];const md=addDays(start,(w-24)*7);if(md>=t){nb={w:w,d:md};break;}}
+    if(nb){const dd=Math.round((nb.d-t)/86400000);html+='<div class="stat"><div class="lbl">Next bloodwork</div><div class="val">'+(dd===0?'Today':dd+'d')+'</div><div class="sub">Wk '+nb.w+' · '+fmt(nb.d)+'</div></div>';}
+    html+='</div>';
+    const items=dayItems(wk,wd,daysSince);
+    if(items.length){
+      const log=getLog(),dkey=isoOf(t),done=(log[dkey]&&log[dkey].done)||[];
+      html+='<h3>Today’s protocol — '+WD[wd]+' '+fmt(t)+'</h3><div class="today-list">';
+      for(let i=0;i<items.length;i++){const lbl=items[i][1];const isDone=done.indexOf(lbl)>=0;html+='<label class="todo'+(isDone?' done':'')+'"><input type="checkbox" data-item="'+esc(lbl)+'"'+(isDone?' checked':'')+'><span class="chip '+items[i][0]+'" style="display:inline-block">'+lbl+'</span></label>';}
+      html+='</div>';
+    } else html+='<p class="muted">No scheduled compounds today'+(ph==='Inactive'?' (outside the Wk 22–52 window).':'.')+'</p>';
+    out.innerHTML=html;
+    const boxes=out.querySelectorAll('input[type=checkbox][data-item]');
+    for(let i=0;i<boxes.length;i++)boxes[i].addEventListener('change',function(){toggleDone(isoOf(today0()),this.getAttribute('data-item'),this.checked);renderDashboard();});
+  }
+
+  /* ---------- CALENDAR ---------- */
+  function generateCalendar(){
+    const out=$('calOut');if(!out)return;const s=getStart();
+    if(!s){out.innerHTML='<p class="muted">Set a start date in the Today Dashboard first.</p>';return;}
+    const start=s.start;let html='<p class="muted">Cycle Week 24 (Day 1) anchored to <b>Mon '+fmt(start)+', '+start.getFullYear()+'</b>. ';
+    if(start.getTime()!==s.picked.getTime())html+='(Snapped to the Monday of your selected week.) ';
     html+='Weeks run Mon–Sun.</p>';
-    for(let off=-2; off<=28; off++){
-      const wk=24+off;
-      const ph=phaseOf(wk);
-      const wkStart=addDays(start,off*7);
-      const wkEnd=addDays(wkStart,6);
-      html+='<div class="cal-week ph-'+ph+'">';
-      html+='<div class="wk-head"><span>Program Wk '+wk+' · '+ph+'</span>';
-      html+='<span>'+fmt(wkStart)+' – '+fmt(wkEnd)+', '+wkEnd.getFullYear()+'</span>';
-      if(MILESTONES[wk]) html+='<span class="wk-milestone">★ '+esc(MILESTONES[wk])+'</span>';
+    for(let off=-2;off<=28;off++){const wk=24+off;const ph=phaseOf(wk);const wkStart=addDays(start,off*7);const wkEnd=addDays(wkStart,6);
+      html+='<div class="cal-week ph-'+ph+'"><div class="wk-head"><span>Program Wk '+wk+' · '+ph+'</span><span>'+fmt(wkStart)+' – '+fmt(wkEnd)+', '+wkEnd.getFullYear()+'</span>';
+      if(MILESTONES[wk])html+='<span class="wk-milestone">★ '+esc(MILESTONES[wk])+'</span>';
       html+='</div><div class="cal-scroll"><div class="cal-grid">';
-      for(let d=0; d<7; d++){
-        const date=addDays(wkStart,d);
-        const daysSince=Math.round((date-start)/86400000);
-        const items=dayItems(wk,d,daysSince);
+      for(let d=0;d<7;d++){const date=addDays(wkStart,d);const ds=Math.round((date-start)/86400000);const items=dayItems(wk,d,ds);
         html+='<div class="cal-day"><div class="dn">'+WD[d]+' <b>'+date.getDate()+'</b></div>';
-        for(let i=0;i<items.length;i++) html+='<span class="chip '+items[i][0]+'">'+items[i][1]+'</span>';
-        html+='</div>';
-      }
-      html+='</div></div></div>';
-    }
+        for(let i=0;i<items.length;i++)html+='<span class="chip '+items[i][0]+'">'+items[i][1]+'</span>';
+        html+='</div>';}
+      html+='</div></div></div>';}
     out.innerHTML=html;
   }
 
-  document.getElementById('genBtn').addEventListener('click',generate);
-  document.getElementById('printBtn').addEventListener('click',function(){window.print();});
-  document.getElementById('clearBtn').addEventListener('click',function(){
-    try{localStorage.removeItem('trifectaStart');}catch(e){}
-    document.getElementById('startDate').value='';
-    document.getElementById('calOut').innerHTML='<p class="muted">Cleared. Enter a start date and click <b>Generate calendar</b>.</p>';
-  });
-  try{
-    const saved=localStorage.getItem('trifectaStart');
-    if(saved){document.getElementById('startDate').value=saved;generate();}
-  }catch(e){}
+  /* ---------- ICS EXPORT ---------- */
+  function icsEsc(s){return(''+s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
+  function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},2000);}
+  function exportICS(){
+    const s=getStart();if(!s){alert('Set your start date in the Today Dashboard first.');return;}
+    const start=s.start;const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Trifecta Protocol//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+    for(let off=-2;off<=28;off++){const wk=24+off;const ph=phaseOf(wk);if(ph==='Inactive')continue;const wkStart=addDays(start,off*7);
+      for(let d=0;d<7;d++){const date=addDays(wkStart,d);const ds=Math.round((date-start)/86400000);const items=dayItems(wk,d,ds);if(!items.length)continue;
+        const titleParts=items.map(function(it){return it[1].split(' · ')[0];});
+        const dt=isoOf(date).replace(/-/g,'');
+        L.push('BEGIN:VEVENT','UID:trifecta-'+dt+'@michaelcoley.github.io','DTSTAMP:'+dt+'T070000','DTSTART:'+dt+'T070000','DTEND:'+dt+'T073000','SUMMARY:'+icsEsc('💉 Wk'+wk+' '+ph+' — '+titleParts.join(', ')),'DESCRIPTION:'+icsEsc(items.map(function(it){return it[1];}).join('\n')),'BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Trifecta protocol — Wk'+wk),'END:VALARM','END:VEVENT');
+      }
+    }
+    const cand=Object.keys(MILESTONES).map(Number);
+    for(let i=0;i<cand.length;i++){const w=cand[i];const md=addDays(start,(w-24)*7);const dt=isoOf(md).replace(/-/g,'');const dt2=isoOf(addDays(md,1)).replace(/-/g,'');
+      L.push('BEGIN:VEVENT','UID:trifecta-ms-'+w+'@michaelcoley.github.io','DTSTAMP:'+dt+'T000000','DTSTART;VALUE=DATE:'+dt,'DTEND;VALUE=DATE:'+dt2,'SUMMARY:'+icsEsc('★ Wk'+w+': '+MILESTONES[w]),'END:VEVENT');}
+    L.push('END:VCALENDAR');
+    downloadBlob(new Blob([L.join('\r\n')],{type:'text/calendar'}),'trifecta-protocol.ics');
+  }
+
+  /* ---------- HARD-STOP CHECKER ---------- */
+  const LAB_IDS=['lbHct','lbPsaBase','lbPsaNow','lbE2','lbSys','lbDia','lbGlu','lbA1c','lbIgf','lbAlt','lbAst','lbUln'];
+  function checkLabs(){
+    const out=$('checkOut');if(!out)return;
+    const g=function(id){const el=$(id);if(!el||el.value==='')return null;const v=parseFloat(el.value);return isNaN(v)?null:v;};
+    const hct=g('lbHct'),pb=g('lbPsaBase'),pn=g('lbPsaNow'),e2=g('lbE2'),sys=g('lbSys'),dia=g('lbDia'),glu=g('lbGlu'),a1c=g('lbA1c'),igf=g('lbIgf'),alt=g('lbAlt'),ast=g('lbAst');
+    const uln=g('lbUln')||40;
+    const vals={};LAB_IDS.forEach(function(id){vals[id]=($(id)||{}).value||'';});lsSet('trifectaLabs',JSON.stringify(vals));
+    const R=[];function add(l,t){R.push([l,t]);}
+    if(hct!=null){if(hct>54)add('bad','<b>Hematocrit '+hct+'% &gt; 54%</b> — STOP. Donate blood.');else if(hct>=52)add('warnr','Hematocrit '+hct+'% — approaching the 54% limit; watch closely.');else add('ok','Hematocrit '+hct+'% — within range.');}
+    if(pb!=null&&pn!=null){const dlt=Math.round((pn-pb)*100)/100;if(dlt>=1)add('bad','<b>PSA +'+dlt+' from baseline</b> — STOP. Urology referral.');else add('ok','PSA change +'+dlt+' ng/mL — within range.');}
+    if(e2!=null){if(e2>80)add('bad','<b>Estradiol '+e2+' &gt; 80</b> — reduce Test to 100mg + add AI.');else if(e2>60)add('warnr','<b>Estradiol '+e2+' &gt; 60</b> — add Anastrozole 0.25mg Mon/Thu.');else if(e2>45)add('warnr','Estradiol '+e2+' — above 25–45 target band; monitor.');else add('ok','Estradiol '+e2+' pg/mL — within range.');}
+    if(sys!=null&&dia!=null){if(sys>140||dia>90)add('bad','<b>BP '+sys+'/'+dia+' &gt; 140/90</b> — if sustained, reduce dose or stop.');else add('ok','BP '+sys+'/'+dia+' — within range.');}
+    if(glu!=null){if(glu>126)add('bad','<b>Fasting glucose '+glu+' &gt; 126</b> — medical consult.');else if(glu>=100)add('warnr','Fasting glucose '+glu+' — impaired range (100–125).');else add('ok','Fasting glucose '+glu+' — within range.');}
+    if(a1c!=null){if(a1c>6.5)add('bad','<b>HbA1c '+a1c+'% &gt; 6.5%</b> — stop HGH.');else if(a1c>=5.7)add('warnr','HbA1c '+a1c+'% — prediabetic range.');else add('ok','HbA1c '+a1c+'% — within range.');}
+    if(igf!=null){if(igf>400)add('bad','<b>IGF-1 '+igf+' &gt; 400</b> — reduce or stop HGH.');else if(igf<200||igf>300)add('warnr','IGF-1 '+igf+' — outside 200–300 target band.');else add('ok','IGF-1 '+igf+' — in target band (200–300).');}
+    if(alt!=null){if(alt>3*uln)add('bad','<b>ALT '+alt+' &gt; 3× ULN ('+(3*uln)+')</b> — stop hepatic compounds.');else add('ok','ALT '+alt+' — within range.');}
+    if(ast!=null){if(ast>3*uln)add('bad','<b>AST '+ast+' &gt; 3× ULN ('+(3*uln)+')</b> — stop hepatic compounds.');else add('ok','AST '+ast+' — within range.');}
+    if(!R.length){out.innerHTML='<p class="muted">Enter at least one value and click Evaluate.</p>';return;}
+    const ord={bad:0,warnr:1,ok:2};R.sort(function(a,b){return ord[a[0]]-ord[b[0]];});
+    const bad=R.filter(function(r){return r[0]==='bad';}).length;const warn=R.filter(function(r){return r[0]==='warnr';}).length;
+    let head;if(bad)head='<div class="res bad"><b>'+bad+' hard stop'+(bad>1?'s':'')+' triggered.</b> Act per the listed action(s) and contact your physician / VA.</div>';
+    else if(warn)head='<div class="res warnr"><b>'+warn+' value(s) need watching.</b> No hard stop triggered.</div>';
+    else head='<div class="res ok"><b>All entered values within range.</b></div>';
+    out.innerHTML=head+R.map(function(r){return '<div class="res '+r[0]+'">'+r[1]+'</div>';}).join('');
+  }
+
+  /* ---------- DAILY LOG ---------- */
+  const LOGMAP={logSys:'sys',logDia:'dia',logWt:'wt',logMood:'mood',logEnergy:'energy',logLibido:'libido',logSleep:'sleep',logSites:'sites',logNotes:'notes'};
+  function loadLogDate(){if(!$('logDate'))return;const d=$('logDate').value;const o=getLog();const e=(d&&o[d])||{};Object.keys(LOGMAP).forEach(function(id){if($(id))$(id).value=(e[LOGMAP[id]]!=null?e[LOGMAP[id]]:'');});renderLogTable();}
+  function saveLogEntry(){const d=$('logDate').value;if(!d){alert('Pick a date.');return;}const o=getLog();const e=o[d]||{};Object.keys(LOGMAP).forEach(function(id){const v=$(id).value;if(v!=='')e[LOGMAP[id]]=v;else delete e[LOGMAP[id]];});o[d]=e;saveLog(o);renderLogTable();const b=$('logSaveBtn');b.textContent='✓ Saved';setTimeout(function(){b.textContent='Save entry';},1200);}
+  function deleteLogDate(){const d=$('logDate').value;if(!d)return;const o=getLog();if(o[d]){const keep=o[d].done;delete o[d];if(keep&&keep.length)o[d]={done:keep};saveLog(o);}loadLogDate();}
+  function hasMetrics(e){return e&&['sys','dia','wt','mood','energy','libido','sleep','sites','notes'].some(function(k){return e[k]!=null&&e[k]!=='';});}
+  function renderLogTable(){const out=$('logOut');if(!out)return;const o=getLog();const dates=Object.keys(o).filter(function(d){return hasMetrics(o[d]);}).sort().reverse();
+    if(!dates.length){out.innerHTML='<p class="muted">No entries yet.</p>';return;}
+    let h='<div style="overflow-x:auto"><table class="logt"><thead><tr><th>Date</th><th>BP</th><th>Wt</th><th>Mood</th><th>Enrg</th><th>Lib</th><th>Sleep</th><th>Notes</th></tr></thead><tbody>';
+    dates.slice(0,30).forEach(function(d){const e=o[d];h+='<tr><td>'+d+'</td><td>'+(e.sys||'')+(e.dia?'/'+e.dia:'')+'</td><td>'+(e.wt||'')+'</td><td>'+(e.mood||'')+'</td><td>'+(e.energy||'')+'</td><td>'+(e.libido||'')+'</td><td>'+(e.sleep||'')+'</td><td>'+esc(e.notes||'')+'</td></tr>';});
+    h+='</tbody></table></div>';if(dates.length>30)h+='<p class="muted" style="font-size:12px">Showing 30 most recent of '+dates.length+'.</p>';
+    out.innerHTML=h;
+  }
+  function exportLogCSV(){const o=getLog();const dates=Object.keys(o).filter(function(d){return hasMetrics(o[d]);}).sort();
+    if(!dates.length){alert('No entries to export.');return;}
+    const cols=['date','sys','dia','wt','mood','energy','libido','sleep','sites','notes'];const rows=[cols.join(',')];
+    dates.forEach(function(d){const e=o[d];rows.push(cols.map(function(c){if(c==='date')return d;const v=e[c]==null?'':(''+e[c]);return '"'+v.replace(/"/g,'""')+'"';}).join(','));});
+    downloadBlob(new Blob([rows.join('\r\n')],{type:'text/csv'}),'trifecta-log.csv');
+  }
+
+  /* ---------- SUPPLY TRACKER ---------- */
+  function countDoses(upto){const s=getStart();if(!s)return null;const start=s.start;const c={testMg:0,mastMg:0,hcgIU:0,hghIU:0,prov:0,tad:0};
+    for(let off=-2;off<=28;off++){const wk=24+off;const ph=phaseOf(wk);if(ph==='Inactive')continue;const wkStart=addDays(start,off*7);
+      for(let d=0;d<7;d++){const date=addDays(wkStart,d);if(upto&&date>upto)continue;const ds=Math.round((date-start)/86400000);const items=dayItems(wk,d,ds);
+        items.forEach(function(it){const t=it[1];if(t.indexOf('Test E')===0)c.testMg+=75;else if(t.indexOf('Mast')===0)c.mastMg+=100;else if(t.indexOf('HCG')===0)c.hcgIU+=500;else if(t.indexOf('HGH')===0)c.hghIU+=3;else if(t.indexOf('Proviron')===0)c.prov++;else if(t.indexOf('Tadalafil')===0)c.tad++;});
+      }}
+    return c;}
+  function renderSupply(){const out=$('supplyOut');if(!out)return;const s=getStart();if(!s){out.innerHTML='<p class="muted">Set a start date in the Today Dashboard to project supply usage.</p>';return;}
+    const tot=countDoses(null),u=countDoses(today0());
+    const rows=[
+      ['Test E','2,500 mg',u.testMg+' mg',tot.testMg+' mg',(2500-u.testMg)+' mg',tot.testMg<=2500],
+      ['Masteron E','2,000 mg',u.mastMg+' mg',tot.mastMg+' mg',(2000-u.mastMg)+' mg',tot.mastMg<=2000],
+      ['HCG','15,000 iu',u.hcgIU+' iu',tot.hcgIU+' iu',(15000-u.hcgIU)+' iu',tot.hcgIU<=15000],
+      ['HGH','360 iu',u.hghIU+' iu',tot.hghIU+' iu',(360-u.hghIU)+' iu',tot.hghIU<=360],
+      ['Proviron','100 caps',u.prov+' caps',tot.prov+' caps',(100-u.prov)+' caps',tot.prov<=100],
+      ['Tadalafil','750 mg',(u.tad*5)+' mg',(tot.tad*5)+' mg',(750-u.tad*5)+' mg',tot.tad*5<=750],
+      ['Enclomiphene','2,500 mg','—','≈650 mg','ample',true]
+    ];
+    let h='<div style="overflow-x:auto"><table><thead><tr><th>Compound</th><th>On hand</th><th>Used to date</th><th>Projected total</th><th>Remaining</th><th>Status</th></tr></thead><tbody>';
+    rows.forEach(function(r){h+='<tr><td><strong>'+r[0]+'</strong></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+(r[5]?'<span style="color:var(--accent-2)">✓ sufficient</span>':'<span style="color:var(--danger)">⚠ short</span>')+'</td></tr>';});
+    h+='</tbody></table></div>';
+    const start=s.start;const hcgDates=[24,29,34].map(function(w){return fmt(addDays(start,(w-24)*7));});
+    h+='<h3>Reconstitution reminders</h3><ul><li><b>HCG</b> — new 5,000iu vial (+5ml bac water → 1000iu/ml) at Wk 24, 29, 34 ('+hcgDates.join(', ')+'). Refrigerate; use within 30 days.</li><li><b>HGH</b> — 36iu vial + 3.6ml bac water → 10iu/ml. Refrigerate reconstituted; use within 2–3 weeks.</li></ul>';
+    h+='<p class="muted" style="font-size:12px">"Used to date" counts scheduled doses through today and assumes you followed the schedule. HGH (360iu ≈ 24 weeks) and Tadalafil (750mg ≈ 150 days) cover less than the full 52-week span — the ⚠ flags are real shortfalls to plan a re-order around. Adjust for any missed or extra doses.</p>';
+    out.innerHTML=h;
+  }
+
+  /* ---------- WIRING ---------- */
+  const savedDate=lsGet('trifectaStart');
+  if(savedDate&&$('startDate'))$('startDate').value=savedDate;
+  function refreshAll(){const el=$('startDate');if(el&&el.value)lsSet('trifectaStart',el.value);renderDashboard();renderSupply();}
+  if($('startDate'))$('startDate').addEventListener('change',function(){refreshAll();generateCalendar();});
+  if($('saveDateBtn'))$('saveDateBtn').addEventListener('click',function(){refreshAll();generateCalendar();});
+  if($('genBtn'))$('genBtn').addEventListener('click',generateCalendar);
+  if($('printBtn'))$('printBtn').addEventListener('click',function(){window.print();});
+  if($('clearBtn'))$('clearBtn').addEventListener('click',function(){lsDel('trifectaStart');if($('startDate'))$('startDate').value='';renderDashboard();renderSupply();if($('calOut'))$('calOut').innerHTML='<p class="muted">Cleared. Set a start date in the Today Dashboard.</p>';});
+  if($('icsBtn'))$('icsBtn').addEventListener('click',exportICS);
+  const savedLabs=lsGet('trifectaLabs');if(savedLabs){try{const v=JSON.parse(savedLabs);Object.keys(v).forEach(function(id){if($(id)&&v[id]!=='')$(id).value=v[id];});}catch(e){}}
+  if($('checkBtn'))$('checkBtn').addEventListener('click',checkLabs);
+  if($('clearLabsBtn'))$('clearLabsBtn').addEventListener('click',function(){lsDel('trifectaLabs');LAB_IDS.forEach(function(id){if($(id))$(id).value=(id==='lbUln'?'40':'');});if($('checkOut'))$('checkOut').innerHTML='';});
+  if($('logDate')&&!$('logDate').value)$('logDate').value=isoOf(today0());
+  if($('logDate'))$('logDate').addEventListener('change',loadLogDate);
+  if($('logSaveBtn'))$('logSaveBtn').addEventListener('click',saveLogEntry);
+  if($('logCsvBtn'))$('logCsvBtn').addEventListener('click',exportLogCSV);
+  if($('logDelBtn'))$('logDelBtn').addEventListener('click',deleteLogDate);
+  loadLogDate();
+  if($('copyBtn'))$('copyBtn').addEventListener('click',function(){const b=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){b.textContent='✓ Copied';setTimeout(function(){b.textContent='🔗 Copy link';},1500);});});
+  if($('xShare'))$('xShare').href='https://twitter.com/intent/tweet?text='+encodeURIComponent('Enhanced Trifecta Cycle Protocol')+'&url='+encodeURIComponent(location.href);
+  if(navigator.share&&$('shareBtn')){$('shareBtn').style.display='';$('shareBtn').addEventListener('click',function(){navigator.share({title:'Enhanced Trifecta Cycle Protocol',url:location.href});});}
+  const tt=$('toTop');if(tt){window.addEventListener('scroll',function(){if(window.scrollY>500)tt.classList.add('show');else tt.classList.remove('show');});tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+  renderDashboard();renderSupply();if(savedDate)generateCalendar();
 })();
 </script>
 </body>
